@@ -1,0 +1,22 @@
+[build]
+  publish = "static"
+  functions = "netlify/functions"
+
+[functions]
+  included_files = ["disease_model.json"]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/symptoms"
+  to = "/.netlify/functions/symptoms"
+  status = 200
+
+[[redirects]]
+  from = "/api/predict"
+  to = "/.netlify/functions/predict"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

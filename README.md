@@ -22,8 +22,10 @@ medical advice, and must not be used as a real diagnosis tool.
 .
 ├── disease_predictor.py          # Train and use the supervised model from CLI
 ├── web_app.py                    # Local Python web server and prediction API
+├── netlify.toml                  # Netlify deployment configuration
 ├── disease_model.json            # Saved trained model
 ├── symptom_disease_dataset.csv   # Training dataset
+├── netlify/functions/            # Netlify serverless prediction API
 └── static/
     ├── index.html                # Frontend markup
     ├── styles.css                # Responsive light/dark UI
@@ -80,6 +82,15 @@ python3 disease_predictor.py symptoms
 
 ## Deployment Note
 
-This app uses a Python backend for `/api/predict`, so GitHub Pages alone cannot
-run the full website. The repository can be deployed to a Python-capable host
-such as Render, Railway, Fly.io, or a VPS.
+This repo includes a Netlify deployment path. Netlify serves the frontend from
+`static/` and runs `/api/symptoms` plus `/api/predict` through Netlify Functions.
+
+Netlify settings:
+
+```text
+Publish directory: static
+Functions directory: netlify/functions
+Build command: leave empty
+```
+
+The original Python server remains available for local development.
