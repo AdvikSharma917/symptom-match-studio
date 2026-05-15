@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explore possible disease matches from symptoms with a supervised model. Educational only, not a diagnosis."
+    >
+    <title>Symptom Match Studio</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme =
+            saved === "dark" || saved === "light" ? saved : systemDark ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Site header">
+        <a class="brand" href="/" aria-label="Symptom Match Studio home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Symptom Match Studio</span>
+        </a>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode">
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__thumb"></span>
+          </span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy-wrap">
+          <p class="section-label">Supervised symptom classifier</p>
+          <h1 id="page-title">Explore possible matches from symptoms.</h1>
+          <p class="intro-copy">
+            Choose what a user reports and compare the model's ranked outputs.
+            Results are educational signals, not medical certainty.
+          </p>
+          <div class="hero-actions" aria-label="Model guardrails">
+            <span>Possible matches</span>
+            <span>Not a diagnosis</span>
+            <span>Dataset-limited</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-tilt aria-label="Model summary">
+          <div class="floating-card floating-card--main">
+            <span class="model-card__label">Model scope</span>
+            <span class="model-card__value" id="class-count">15</span>
+            <span class="model-card__caption">disease classes</span>
+          </div>
+          <div class="floating-card floating-card--mini">
+            <span class="pulse-dot"></span>
+            <span>Ranked probability output</span>
+          </div>
+          <div class="depth-plate depth-plate--one"></div>
+          <div class="depth-plate depth-plate--two"></div>
+        </div>
+      </section>
+
+      <section class="safety-strip" aria-label="Accuracy notice">
+        <strong>Important:</strong>
+        <span>
+          This site shows model-ranked possible matches from a simplified dataset.
+          It cannot confirm, rule out, or replace professional medical diagnosis.
+        </span>
+      </section>
+
+      <section class="workspace" aria-label="Prediction workspace">
+        <form class="symptom-panel glass-panel" id="prediction-form" data-tilt>
+          <div class="panel-heading">
+            <div>
+              <h2>User symptoms</h2>
+              <p>Select known symptoms or type comma-separated entries.</p>
+            </div>
+            <span class="selection-count" id="selection-count">0 selected</span>
+          </div>
+
+          <label class="search-field" for="symptom-search">
+            <span>Filter symptoms</span>
+            <input
+              id="symptom-search"
+              name="symptom-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Search fever, cough, rash..."
+            >
+          </label>
+
+          <fieldset class="symptom-grid">
+            <legend class="sr-only">Available symptoms</legend>
+            <div id="symptom-list" class="symptom-list" aria-live="polite"></div>
+          </fieldset>
+
+          <label class="text-field" for="free-text">
+            <span>Typed symptoms</span>
+            <input
+              id="free-text"
+              name="free-text"
+              type="text"
+              autocomplete="off"
+              placeholder="Example: fever, cough, loss of smell"
+            >
+          </label>
+
+          <div class="actions">
+            <button class="button button-primary" type="submit">Show possible matches</button>
+            <button class="button button-secondary" type="button" id="clear-button">Clear</button>
+          </div>
+        </form>
+
+        <aside class="result-panel glass-panel" aria-labelledby="results-title" data-tilt>
+          <div class="panel-heading">
+            <div>
+              <h2 id="results-title">Possible matches</h2>
+              <p id="result-summary">No prediction submitted yet.</p>
+            </div>
+          </div>
+
+          <div class="trust-note">
+            <span aria-hidden="true">!</span>
+            <p>
+              Percentages reflect this model's fit to the dataset, not the real-world
+              chance that someone has a disease.
+            </p>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <span class="empty-state__icon" aria-hidden="true"></span>
+            <p>Waiting for symptom input to generate ranked possible matches.</p>
+          </div>
+
+          <div class="result-stack" id="results" hidden></div>
+          <div class="notice" id="notice" hidden></div>
+        </aside>
+      </section>
+
+      <footer class="disclaimer">
+        <strong>Use responsibly.</strong>
+        This tool is a supervised-learning demo trained on a simplified CSV. It is
+        not 100% accurate, does not provide medical advice, and should not be used
+        for health decisions without a qualified clinician.
+      </footer>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
