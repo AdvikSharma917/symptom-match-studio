@@ -68,6 +68,10 @@ class DiseaseAppHandler(BaseHTTPRequestHandler):
             self.serve_file(STATIC_DIR / "favicon.svg")
             return
 
+        if parsed_path in {"/styles.css", "/app.js"}:
+            self.serve_file(STATIC_DIR / parsed_path.removeprefix("/"))
+            return
+
         if parsed_path == "/api/symptoms":
             self.write_json(
                 {
