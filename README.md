@@ -4,6 +4,8 @@ Symptom Match Studio is a polished, interactive disease matching demo. Users
 select or type symptoms, and the app returns ranked possible disease matches
 from a supervised model trained on `symptom_disease_dataset.csv`.
 
+Live site: https://symptom-match-studio.netlify.app
+
 Important: this project is educational. It is not 100% accurate, does not give
 medical advice, and must not be used as a real diagnosis tool.
 
